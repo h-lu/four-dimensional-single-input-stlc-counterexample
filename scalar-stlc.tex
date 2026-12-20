@@ -1,0 +1,70 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,float,fancyhdr,xcolor}
+\definecolor{link}{HTML}{125D69}
+\definecolor{ink}{HTML}{183247}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Failure of finite-jet determination for a scalar-input system in dimension four},
+ pdfauthor={Haibo Lu},pdfsubject={Small-time local controllability with a fixed input interval}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\reach}{\mathcal R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssec}[1]{\subsection*{#1}}
+\newcommand{\Cstar}{C_*}
+\newcommand{\rT}{\mathfrak r(T)}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Finite jets and scalar-input controllability}
+\fancyhead[R]{\small\color{ink}Dimension four}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\parindent}{1.35em}
+\clubpenalty=7000
+\widowpenalty=7000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries\color{ink}Failure of finite-jet determination for a\\[4pt]
+ scalar-input system in dimension four\par}
+ \vspace{7pt}
+ {\large Haibo Lu\par}
+ {\small Shanghai Institute of Technology\par}
+ \vspace{4pt}
+ {\small 20 December 2026}
+\end{center}
+\begin{abstract}
+A fixed polynomial system on $\R^4$ is small-time locally controllable (STLC) at the
+origin with one measurable input in $[-1,1]$. Adding $\eps x^{2k}$ to its
+last equation destroys STLC at the origin for every $k\ge1$ and $\eps>0$.
+We give an explicit return path and a smooth differential inequality valid
+for all measurable inputs. We also prove that the centered inradius is
+comparable to $T^9\exp(-3456/(5T^2))$. The minimum number of constant
+pieces needed to cover a neighborhood is of order $T^{-3}$ for arbitrary
+values in the interval and of order $T^{-4}$ for its two endpoints.
+\end{abstract}
+\input{sections/core}
+\clearpage
+\input{sections/rates}
+\input{sections/estimates}
+\input{sections/pieces}
+\input{sections/sets}
+\section*{Declaration of AI use}
+OpenAI GPT-6.3 Astra was used to assist with mathematical exploration,
+manuscript preparation, and the accompanying Lean formalization.
+\input{sections/references}
+\end{document}

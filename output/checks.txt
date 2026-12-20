@@ -1,0 +1,38 @@
+[identities.py]
+Projection, constant input field, moments, reflection, dilation and padding OK
+Bracket lengths 1,2,4,9: determinant -27
+Positive loop (P,J) = (4/3,4/105) at scale 1. Startup (P,J) = (564160/3,1784000/21)
+Half-path P - 576 L <= 108639092008/531441 < 4782016/21 < 228000
+L >= 65536: half-height / b^9 < -1, reflected time < 2T/3
+Smooth weight, two endpoint comparisons, small amplitudes and 1/12 factor OK
+Endpoint-gap constants, asymmetric triangle and padding OK
+Remaining area, observed entry, inner scales and 3456/5 rate OK
+r=1: Vandermonde det=2, piece exponents 4 and 5
+r=2: Vandermonde det=16, piece exponents 3 and 7/2
+Constant-piece coefficient ratios, energy identity and both cell rules OK
+All symbolic and rational checks passed.
+
+[finite_loops.py]
+Floating-point illustration only. T=1/8, a=0.03, L=8192.
+r=1, n=33554432, h=0.000244140625, Y(1)=120.03244900, time cap=0.12016385
+  P=5770199.827, b^2 J=7256017.467, half z/b^9=-1485817.640
+  log10(-z_loop)=-32026.89647, max normalized join error < 1e-6
+r=2, n=524288, h=0.015625, Y(1)=120.01110901, time cap=0.12015799
+  P=5220853.160, b^2 J=7255884.539, half z/b^9=-2035031.379
+  log10(-z_loop)=-32026.75987, max normalized join error < 1e-6
+
+[ball_mesh.py]
+Weighted sums and backward solution agree with direct short sums.
+r=1 n=33554432  Y(1)=[120.0324490011 +/- 4.21e-11]
+  P upper [5785206.3822618 +/- 4.27e-8]   b^2 J lower [7256017.4669700 +/- 3.34e-8]
+  half z/b^9 upper [-1470811.084708 +/- 2.10e-7]   full time upper [0.120000000000 +/- 3e-17]
+r=2 n=524288  Y(1)=[120.0111090093 +/- 2.32e-11]
+  P upper [5220853.1599150 +/- 3.44e-8]   b^2 J lower [7255884.5391517 +/- 2.32e-8]
+  half z/b^9 upper [-2035031.379237 +/- 2.89e-7]   full time upper [0.120000000000 +/- 3e-17]
+
+[profile_plot.py]
+figures/log-arc.pdf
+
+[pdflatex and pypdf]
+Clean final LaTeX pass.
+PDF validated: 14 pages, 102 internal links, 12 distinct reference URLs.

@@ -1,0 +1,89 @@
+\section{Which input sets suffice?}\label{sec:sets}
+
+Two consequences for \eqref{eq:base} clarify the role of the input interval.
+
+\begin{theorem}\label{th:sets}
+For any set $K\subset[-1,1]$, system \eqref{eq:base} with measurable
+inputs taking values in $K$ is STLC at zero if and only if
+$\{-1,1\}\subset\overline K$. In the affirmative case just two values
+from $K$, possibly depending on $T$, suffice at time exactly $T$.
+\end{theorem}
+
+\begin{proof}
+For necessity, let $x(\tau)=0$, $z(\tau)<0$, $\tau\le1/8$, and put
+$a=\max|x|>0$. Define the two gaps
+$\eta_+=\operatorname{ess\,inf}(1-\theta)$ and
+$\eta_-=\operatorname{ess\,inf}\theta$. By \eqref{eq:smooth},
+\begin{equation}\label{eq:energyK}
+ H=\int_0^\tau\theta x^4c^2\dd t
+ \le\tfrac12\int_0^\tau(Q+y^2)\dd t
+ \le\tfrac43\tau^3a^2 e^{-1/(2a^2)}.
+\end{equation}
+Here $2x^2c=q-y$ and $a^4\le1/8$.
+
+If necessary reverse time and change the sign of $x$ to view a peak
+at $x=a$. This keeps $H$ and the two gaps unchanged. Take the interval
+from the last $a/2$ before the peak to that peak, and the interval from
+there to the next $a/2$. Assign a weight $\omega$ and number $d$
+to each interval $I$ according to the table.
+\[
+ \begin{array}{c|cc}
+ &\omega&d\\ \hline
+ \text{upward crossing}&\theta&\eta_+\\
+ \text{downward crossing}&1-\theta&1
+ \end{array}
+\]
+In both cases $M=\int_I\omega\dd t\ge a/2$, since $u\le\theta$ and
+$-u\le1-\theta$. On $I$ we have $\dot c=2(1-\theta)x\ge ad\omega$.
+For $v(t)=\int_{\inf I}^t\omega\dd t'$ this implies
+$|c(t)-c(s)|\ge ad\,|v(t)-v(s)|$. The variance identity gives
+\[
+ \int_I c^2\dd v\ge
+ \frac1{2M}\iint_{I^2}|c(t)-c(s)|^2\dd v(t)\dd v(s)
+ \ge\frac{a^2d^2 M^3}{12}.
+\]
+Since $x\ge a/2$ on both intervals and $\theta\ge\eta_-(1-\theta)$
+on the descent, the two estimates give $1536 H\ge
+a^9\max\{\eta_+^2,\eta_-\}$. Combining this with \eqref{eq:energyK} yields
+\begin{equation}\label{eq:gaps}
+ \max\{\eta_+^2,\eta_-\}
+ \le2048\tau^3 a^{-7}e^{-1/(2a^2)}
+ \le 2^{18}\tau^{-4}e^{-2/\tau^2},
+\end{equation}
+by monotonicity in $0<a\le\tau/2\le1/16$.
+Any fixed positive gap thus rules out the negative axis in small time.
+
+For sufficiency fix $T$ first. We choose a single pair $v_-<0<v_+$ in
+$K$ close to $-1,1$ respectively and use it for every sufficiently small
+target. In the two finite loops of
+Section~\ref{sec:paths}, replace $\pm1$ by $v_\pm$ and divide each duration
+by $|v_\pm|$ respectively. This preserves all $x$-nodes, so reflection
+still closes the loops. Continuity preserves the signs and time slack. With
+$D=(1/v_++1/|v_-|)/2$, a triangle to a signed peak $h$ contributes
+$(Dh|h|,Dh^3|h|/2)$. Thus an area $r$ contributes cubic moment
+$r|r|/(2D)$. After deducting the actual final ramp, the three triangles
+with areas $w,w,-2w$ can supply any residual cubic moment $-w|w|/D$.
+The steering time and height again tend to zero with the target.
+
+To pad a duration $s\le T$, take $x$ through $0,l,-l,0$ with
+$l=s/(4D)$. Both moments vanish by direct integration. Its height
+tends to zero uniformly in $s\in[0,T]$ as the speeds approach the
+endpoints, by continuity on this compact interval. Choose the two speeds
+so this error is smaller than a quarter of the smaller original absolute
+loop height and each new absolute height is at least half its original.
+For each small horizontal target reserve its steering time, dilate either
+loop by $\lambda\in[0,1]$, and pad the remaining time before it. The two
+continuous height ranges agree at $\lambda=0$ and straddle a fixed
+neighborhood of zero at $\lambda=1$. Steering last completes the proof.
+\end{proof}
+
+\paragraph{A fixed finite set of values.}
+Fix a finite $K$ with $\{-1,1\}\subseteq K\subseteq[-1,1]$. Replace
+$\mathcal U_1$ by $K$ in $B_{1,N},D_{1,N}$. Bounds
+\eqref{eq:none}--\eqref{eq:lower} hold with $r=1$ and constants depending
+on $K$. The constructions use only endpoints.
+For necessity replace the cutoff $1/2$ by
+$v_*=\max(\{1/2\}\cup(K\setminus\{1\}))<1$. For $u\le v_*$,
+$\mathrm d(f^2)/\mathrm dt\le (1+v_*)Q/(4(1-v_*))$.
+All faster pieces have $u=1$, so Lemma~\ref{lem:power} applies with $r=1$.
+The order $T^{-3}$ thus requires intermediate values approaching $1$.

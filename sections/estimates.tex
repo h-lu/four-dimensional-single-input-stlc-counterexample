@@ -1,0 +1,149 @@
+\section{A sharp bound for measurable controls}\label{sec:area}
+
+Consider a trajectory of \eqref{eq:base} from zero in time $\tau\le T$
+with $x(\tau)=c(\tau)=0$. We do not use $y(\tau)=0$. By
+\eqref{eq:moments}, the two signed areas agree and satisfy
+\begin{equation}\label{eq:area}
+ \int_0^\tau x_+\dd t=\int_0^\tau x_-\dd t\le T^2/16,\qquad
+ x_\pm=\max\{\pm x,0\}.
+\end{equation}
+Indeed one sign occupies time at most $T/2$. On each connected
+component of that sign, of length $l$, the graph lies below a tent of
+area $l^2/4$ in absolute value. Sum over components. On $x>0$ define
+\begin{equation}\label{eq:V}
+ B(t)=\int_t^\tau x_+(v)\dd v,\qquad V=\frac56 B-\frac{x^2}{12},
+ \qquad m=\frac5{96}.
+\end{equation}
+The time needed to return to zero gives $B\ge x^2/2$. Therefore
+\begin{equation}\label{eq:Vdiff}
+ x^2/3\le V\le mT^2,\qquad \dot V=-(5+u)x/6 .
+\end{equation}
+The choice of $V$ makes $\dot V=-x$ at $u=1$ and $V-x\dot V\ge x^2$
+at $u=-1$. These are the two terms needed to pay for the negative cost.
+
+We always analyze a negative excursion in the reversed variables
+\[
+ \bar x(t)=-x(\tau-t),\quad \bar c(t)=c(\tau-t),\quad
+ \bar y(t)=y(\tau-t),\quad \bar u(t)=u(\tau-t).
+\]
+The first three equations, the two integrands $Q,x^2y^2$, and
+\eqref{eq:area} are preserved. The reversed path need not start with
+$y=0$. On each excursion we use the orientation in which $x$ is positive.
+
+\begin{lemma}[Cost at entry]\label{lem:entry}
+Suppose an excursion from $x=\delta>0$ reaches $2\delta$ before it
+returns to $\delta$. Starting at the entry time $t_0$, stop when
+$\int_{t_0}^t\theta\dd v=\delta/2$, and denote this interval by $I$.
+Then $x\in[\delta,3\delta/2]$ on $I$ and, with a numerical constant $C_e$,
+\begin{equation}\label{eq:entry}
+ \delta y(t_0)^2+\delta^5 c(t_0)^2
+ \le C_e\left(\int_I Q\dd t+\delta^9\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $v(t)=\delta^{-1}\int_{t_0}^t\theta\dd t'$ and $X=x/\delta$.
+Since $\dot x\le\theta$, the stopping time exists and $1\le X\le1+v$.
+Also $x-\delta=2\delta v-(t-t_0)\ge0$, so $|I|\le\delta$. Consequently
+$c=c(t_0)+O(\delta^2)$ and
+\[
+ q=A+B_* H+O(\delta^4),\qquad A=y(t_0),\quad B_*=\delta^2 c(t_0),\quad
+ H=2X^2+\int_{t_0}^t X\dd v.
+\]
+The bounds $2+v\le H\le2(1+v)^2+v+v^2/2$ give $H\le9/4$ for
+$0\le v\le1/32$ and $H\ge19/8$ for $3/8\le v\le1/2$. These two sets
+have $\mathrm dv$-measure $1/32$ and $1/8$, respectively, by absolute
+continuity and monotonicity of $v$. The two averages of $H$ are bounded
+and separated by at least $1/8$. Solving for $A,B_*$ from the averages
+of $A+B_*H$ and applying Cauchy--Schwarz shows that
+$A^2+B_*^2\le C\int_I(A+B_*H)^2\dd v$. Multiply by $\delta$ and
+restore the uniform error.
+\end{proof}
+
+\ssec{Two weights}
+Choose $\kappa>0$ sufficiently small, with
+$\kappa<1/4$ and $\kappa C_e\le1/8$. We may decrease it further in
+Section~\ref{sec:pieces}. Uniformly in $1/2\le\alpha\le1$, put
+\begin{equation}\label{eq:scales}
+ M=\alpha m T^2,\qquad U_T=M+T^4,\qquad
+ \delta=2T\exp(4/\kappa-4/U_T),\qquad a_0=T/64.
+\end{equation}
+Take $T$ small enough that $2\delta<a_0$ and $U_T<\kappa$.
+Select the components of $\{|x|>\delta\}$ on which $|x|$ reaches $a_0$.
+Their union is $\mathcal I$. There are at most $T/(2(a_0-\delta))=O(1)$
+such components. On each selected component, in the positive orientation,
+use \eqref{eq:V} and for $\delta\le x\le T$ define
+\begin{equation}\label{eq:weight}
+ \frac1{U(x)}=\frac1\kappa+\frac14\log(x/\delta)
+       +\frac14\min\{\log2,\log(x/\delta)\},\qquad
+ D=U-M,\qquad W=D+\alpha V .
+\end{equation}
+Thus $U(\delta)=\kappa$, $U(T)=U_T$, $xU'=-\gamma U^2$ with
+$\gamma=1/2$ below $2\delta$ and $1/4$ above it. We may use $1/4$
+at equality, because $\dot x=0$ almost everywhere on a level set
+of an absolutely continuous function. By \eqref{eq:Vdiff},
+\begin{equation}\label{eq:D}
+ 0\le W\le U,\qquad D\ge T^4,\qquad
+ U^2/2\le D^2+M^2\le(\kappa+m^2)D\le D.
+\end{equation}
+
+For $F_1=-xWy^2$, substitution of \eqref{eq:Vdiff} into the affine
+expression $Q-\alpha x^2y^2+\dot F_1$ gives the endpoint values
+\begin{equation}\label{eq:large}
+ \begin{cases}
+ (q-Wy/2)^2+(\gamma U^2-W^2/4)y^2,&u=1,\\
+ [\alpha(V-x^2/3)+D-\gamma U^2]y^2,&u=-1.
+ \end{cases}
+\end{equation}
+Both are nonnegative. By \eqref{eq:D} the density is bounded below
+by $\theta(q-Wy/2)^2$ everywhere and by $Q/2$ when $x<2\delta$.
+For the latter use $q^2-Wyq+U^2y^2/2\ge q^2/2$.
+
+On the complement, $|x|\le a_0$. Use $F_0=-xW_0y^2$ from
+\eqref{eq:smoothweight}, with $\delta_0=a_0\exp(-1/(8a_0^2))$ in
+place of $\delta$ and $a_0$ as the bound on $|x|$. The pointwise proof
+of Lemma~\ref{lem:smooth} gives
+\begin{equation}\label{eq:outer}
+ Q-x^2y^2+\dot F_0\ge-2\delta_0^4c^2 .
+\end{equation}
+The two scales satisfy
+\begin{equation}\label{eq:matching}
+ W_0(\delta)=O(T^2),\qquad T^5\delta_0^4=o(\delta^9).
+\end{equation}
+Uniformly in $\alpha$, we have
+$\log(\delta/\delta_0)\ge(512-8/m)T^{-2}+O(1)$ and $2048>72/m$.
+
+\ssec{Adding the estimates}
+Write $I_j$ for the disjoint entry intervals of Lemma~\ref{lem:entry},
+one per selected component. Use the orientation defined above for $W$
+on each component, and set
+\[
+ P_\alpha=\int_{\mathcal I}\theta(q-Wy/2)^2\dd t,\quad
+ J_*=\int_{\mathcal I}x^2y^2\dd t,\quad
+ E_j=\int_{I_j}Q\dd t.
+\]
+Averaging the two estimates after \eqref{eq:large} gives the lower
+bound $P_\alpha/2+\sum_jE_j/4$ for the integral of the modified density
+on $\mathcal I$. To add \eqref{eq:outer}, the boundary contribution to
+the lower bound at the entry of a positive component is
+$F_1-F_0\ge-\kappa\delta y^2$. At the exit it is $F_0-F_1\ge0$ since
+$W\ge\kappa-M>W_0(\delta)$ there. On a negative component the same
+calculation holds in reverse time, as $F_0$ changes sign with $x$.
+Equivalently use the negative of the reversed $F_1$ in forward time.
+Lemma~\ref{lem:entry} absorbs each entry loss into $E_j/8+O(\delta^9)$.
+The initial and final $F_0$ vanish. By $|c|\le2T^2$ and
+\eqref{eq:matching}, the remaining error is $O(T^5\delta_0^4)=o(\delta^9)$.
+Thus, with $C_1$ independent of the control, $\alpha$ and $T$,
+\begin{equation}\label{eq:master}
+ z(\tau)+(1-\alpha)J_*
+ \ge \tfrac12P_\alpha+\tfrac18\sum_j E_j-C_1\delta^9.
+\end{equation}
+
+For $\alpha=1$, $\delta^9\asymp\rT$ since $36/m=3456/5$.
+This proves $d(T)\le C\rT$ and completes \eqref{eq:sharp}.
+For general $\alpha$ we also have
+\begin{equation}\label{eq:alpha}
+ \delta^9\le C\rT\exp\left(-\frac{36(1-\alpha)}{mT^2}\right).
+\end{equation}
+In fact $1/(m\alpha+T^2)\ge 1/m+(1-\alpha)/m-4T^2/m^2$
+by $\alpha\ge1/2$.

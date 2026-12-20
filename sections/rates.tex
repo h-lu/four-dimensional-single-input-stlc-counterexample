@@ -1,0 +1,192 @@
+\section{Inradius and the number of constant pieces}\label{sec:rates}
+
+We now quantify two properties of the fixed unperturbed system. Write
+$b(T)$ for the supremum of the radii of open Euclidean balls centered at
+zero in $\reach_X(T)$, and $d(T)$ for the supremum of $h\ge0$ with
+$-h e_z\in\reach_X(T)$. Define
+\begin{equation}\label{eq:R}
+ \rT=T^9\exp\!\left(-\frac{3456}{5T^2}\right).
+\end{equation}
+For piecewise constant controls use the two classes
+\[
+ \mathcal U_1=\{-1,1\},\qquad \mathcal U_2=[-1,1].
+\]
+The index $r=1,2$ will also be the approximation order in
+\eqref{eq:interp}. For at most $N$ constant pieces with values in
+$\mathcal U_r$, let $B_{r,N}(T)$ be the centered inradius at time
+\emph{exactly} $T$, and $D_{r,N}(T)$ the negative-axis depth in time
+\emph{at most} $T$. Use zero for an empty supremum. In particular
+$B_{r,N}(T)\le D_{r,N}(T)\le d(T)$. Adjacent equal values can be merged.
+
+\begin{theorem}\label{th:rates}
+As $T\downarrow0$,
+\begin{equation}\label{eq:sharp}
+ b(T)\asymp d(T)\asymp\rT .
+\end{equation}
+For each $r=1,2$ there are constants $c,C,C_0>0$, independent of
+$T$ and $N$, such that for all sufficiently small $T$,
+\begin{align}
+ N<c T^{-2-2/r}&\quad\Longrightarrow\quad D_{r,N}(T)=0,\label{eq:none}\\
+ D_{r,N}(T)&\le C\rT\exp\!\left(-\frac{c}{N^{2r}T^{4r+6}}\right)
+ &&(N\ge1),\label{eq:upper}\\
+ B_{r,N}(T)&\ge c\rT\exp\!\left(-\frac{C}{N^{2r}T^{4r+6}}\right)
+ &&(N\ge C_0 T^{-2-2/r}).\label{eq:lower}
+\end{align}
+Here $\asymp$ means two-sided bounds by fixed positive multiples.
+\end{theorem}
+
+Consequently the minimum number of constant pieces has the following
+orders. The second row holds for each sufficiently small fixed $\rho>0$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Target at time $T$ & Values in $\{-1,1\}$ & Values in $[-1,1]$\\
+\midrule
+Some neighborhood of zero & $T^{-4}$ & $T^{-3}$\\
+The ball $B(0,\rho\rT)$ & $T^{-5}$ & $T^{-7/2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, in the second row $N^{2r}T^{4r+6}$ must be bounded below
+by a positive constant depending on $\rho$, and a sufficiently large
+constant suffices. These are counts of constant pieces. A variable
+input such as the one in \eqref{eq:profile} can have few sign changes.
+
+\ssec{Two ways of following the same arc}
+We prove \eqref{eq:lower} first. Use the profile $\Cstar,\Phi$ in
+\eqref{eq:profile}. Let $L\ge1$, $A=e^L$, and split $[0,L]$ into $n$
+equal intervals of length $h=L/n\le1$. Write
+$s_i=ih,\ X_i=e^{s_i},\ C_i=\Cstar(X_i)$ and $\Delta_i=C_{i+1}-C_i>0$.
+In the scaled coordinates we go from each $(X_i,C_i)$ to
+$(X_{i+1},C_{i+1})$ by the following controls.
+
+\begin{itemize}
+\item For $r=1$, take $u=1$ up to
+$U_i=\sqrt{X_{i+1}^2+\Delta_i}$, then $u=-1$ back to $X_{i+1}$.
+On the backward piece $\mathrm dC/\mathrm dX=-2X$, so the increase in
+$C$ is exactly $\Delta_i$. The total change in $Y$ is
+$C_i(X_{i+1}^2-X_i^2)/2+C_i\Delta_i/2$.
+\item For $r=2$, take one constant value
+\[
+ p_i=\frac{\Delta_i}{X_{i+1}^2-X_i^2},\qquad
+ u=\frac1{1+2p_i}.
+\]
+Then $C=C_i+p_i(X^2-X_i^2)$ and
+$\mathrm dY/\mathrm dX=XC+(C^2/4)'$.
+\end{itemize}
+
+Call the forward portions over $[X_i,X_{i+1}]$ the main intervals.
+On them write $C_h,Y_h$ for the scaled states. For $r=1$ the extra
+trip from $X_{i+1}$ to $U_i$ and back is treated as a jump in $C_h,Y_h$
+at the right node. Its duration and cost will be included.
+For $r=2$ there are no such jumps. In either case the extra time
+compared with unit speed is at most $\sum_i\Delta_i\le16$, since
+\[
+ 2(U_i-X_{i+1})=\frac{2\Delta_i}{U_i+X_{i+1}},\qquad
+ 2p_i(X_{i+1}-X_i)=\frac{2\Delta_i}{X_{i+1}+X_i}.
+\]
+
+Choose the initial $Y$ by integrating its increments backwards from
+$Y_h(A)=\Phi(A)$, after any final jump. The variable $Y$ does not enter
+the first three velocities. To bound this initial datum, note that
+$\Cstar$ is increasing and concave as a function of $X^2$ on $[1,\infty)$,
+since its derivative in that variable is the positive decreasing function
+$p(X)$ in \eqref{eq:profile}. The left constant and the linear interpolant
+therefore both lie below $\Cstar$. On each main interval,
+\begin{equation}\label{eq:interp}
+ 0\le\Cstar(X)-C_h(X)\le C h^r(1+s)X^{-5/2},\qquad s=\log X .
+\end{equation}
+Here and below $C$ in an inequality denotes a numerical constant.
+Indeed the first two derivatives in $X^2$ have magnitudes bounded by
+$C(1+s)X^{-5/2-2j}$ for $j=1,2$, and the mesh width in $X^2$ is at
+most $C h X_i^2$. Also $\Delta_i\le C h(1+s_i)X_i^{-5/2}$ and
+$p_i\le C(1+s_i)X_i^{-9/2}$.
+
+The change in $Y_h$ is the integral of $XC_h$ plus a nonpositive
+correction. The latter is $C_i\Delta_i/2$ at a jump, or the change in
+$C_h^2/4$ on a linear piece. The sum of absolute corrections from $X$
+onwards is bounded by a constant times $(1+s)^2 X^{-5}$, by monotonicity
+of $C_h$ and $\sum_{j\ge i}\Delta_j\le|C_i|$. Integrating \eqref{eq:interp}
+backwards using $\Phi'=X\Cstar$ gives
+\begin{equation}\label{eq:Yapprox}
+ 0\le Y_h(X)-\Phi(X)
+ \le C\big(h^r(1+s)X^{-1/2}+(1+s)^2X^{-5}\big).
+\end{equation}
+This holds on both sides of any node. In particular the starting triple
+$(1,-16,Y_h(1))$ is uniformly bounded. Reach it by the nine-piece steering
+of Section~\ref{sec:paths}, at bounded scaled time and cost.
+
+\ssec{Cost of the discretization}
+On the main intervals let $f_h=\sqrt X Y_h$,
+$g_h=\sqrt X(2X^2 C_h+Y_h)$. Equations \eqref{eq:interp} and
+\eqref{eq:Yapprox} yield
+\begin{align}
+ |g_h-24|&\le C\big(h^r(1+s)+(1+s)^2 e^{-9s/2}\big),\label{eq:gdiff}\\
+ \int_0^L (g_h-24)^2\dd s&\le C(1+h^{2r}L^3).\label{eq:g2}
+\end{align}
+For the linear term one needs a better estimate than Cauchy--Schwarz.
+On a main interval $2\,\mathrm df_h=g_h\dd s+\sqrt X C_h\dd C_h$.
+For $r=1$ the jump in $2f_h$ is
+$\sqrt{X_{i+1}}C_i\Delta_i$. For both constructions the total absolute
+contribution of these corrections is at most
+\[
+ C\sum_i\sqrt{X_{i+1}}\,|C_i|\Delta_i
+ \le C\sum_i h(1+s_i)^2e^{-9s_i/2}\le C .
+\]
+The last bound follows by comparison with the integral on $[0,\infty)$,
+as does the bound with any fixed polynomial in $s_i$ and a strictly
+decaying exponential. Since $f_h(L)=56+12L$ and $f_h(0)=O(1)$,
+\begin{equation}\label{eq:g1}
+ \int_0^L(g_h-24)\dd s=O(1).
+\end{equation}
+For $r=2$ the cost includes the additional density $p_i g_h^2$ on
+the main intervals. Its integral is bounded by the estimate on $p_i$
+and \eqref{eq:gdiff}. For $r=1$ the overshoot has log length at most
+$\Delta_i/(2X_{i+1}^2)$. The outward part keeps $C$ fixed at $C_i$ and
+$0<Y\le Y_h(X_{i+1}-)$, giving $|\sqrt X(2X^2 C+Y)|\le C(1+s_i)$.
+The return has zero positive cost. The extra positive cost is therefore
+bounded in this case too.
+
+Return from $X=A$ to zero with $u=-1$, then reflect. On the first half,
+including the initial steering, \eqref{eq:g2}--\eqref{eq:g1} give
+\begin{equation}\label{eq:discretePJ}
+ P\le576L+C(1+h^{2r}L^3),\qquad J\ge120 A^2 L^2 .
+\end{equation}
+For the second inequality, the main intervals have
+$\mathrm d\sigma/\mathrm dX\ge1$ and $Y_h\ge\Phi>0$. Hence they contribute
+at least
+\[
+ \int_1^A X(56+12\log X)^2\dd X
+ =A^2(72L^2+600L+1268)-1268\ \ge\ 72 A^2 L^2 .
+\]
+The return contributes at least $48 A^2 L^2$.
+
+\ssec{Choice of the mesh and time}
+Use the physical scale $b_0=a e^{-L}$, where
+\begin{equation}\label{eq:mesh}
+ a=(1-T^2)T/4,\qquad L_0=\frac{24}{5a^2},\qquad
+ L=L_0+K\left(1+\frac{L_0^{2r+3}}{n^{2r}}\right).
+\end{equation}
+First assume $L\le2L_0$ and $h\le1$. By \eqref{eq:discretePJ},
+\[
+ P-b_0^2J\le
+ -120a^2L(L-L_0)+C\left(1+\frac{(2L_0)^{2r+3}}{n^{2r}}\right).
+\]
+Choose $K$ sufficiently large, independently of $n,T$, to make this
+less than $-1$, using $120a^2 L\ge576$. Now take $n=\lfloor N/8\rfloor$.
+For $N\ge C_0T^{-2-2/r}$, increasing $C_0$ if needed, the assumptions
+on $L,h$ hold for all small $T$, since $n$ is then at least a large
+multiple of $L_0^{1+1/r}$.
+
+The reflected loop has at most $4n+O(1)$ pieces, height below $-2b_0^9$
+and duration $4a+O(b_0)\le T-T^3/2$. The positive loop with $h=b_0$
+in Section~\ref{sec:paths} gives height at least $b_0^9$. Time dilation
+and \eqref{eq:steer} therefore cover the ball of radius $b_0^9/4$ at
+time $T$. Indeed the steering takes $O(b_0^{9/4})=o(T^3)$ and changes
+the height by $O(b_0^{81/4})=o(b_0^9)$. Steering and padding use at
+most twelve more pieces, still within $N$. Finally
+\[
+ 9L_0=\frac{3456}{5T^2}+O(1),\qquad
+ b_0^9\ge c\rT\exp\!\left(-\frac{C}{N^{2r}T^{4r+6}}\right).
+\]
+This proves \eqref{eq:lower} and the lower bound in \eqref{eq:sharp}.
