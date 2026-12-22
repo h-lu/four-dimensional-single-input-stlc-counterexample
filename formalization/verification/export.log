@@ -1,8 +1,0 @@
-Exporting 37 declarations with their dependencies
-{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
-Export size in bytes: 323920984
-leanchecker --from-export
-Lean default kernel accepts the solution
-leanchecker-paranoid --from-export
-Lean default kernel accepts the solution
-PASS both export replays

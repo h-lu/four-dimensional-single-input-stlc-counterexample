@@ -1,0 +1,44 @@
+version: "v0.4"
+project:
+  name: "A four-dimensional scalar-input counterexample to finite-jet determination of small-time local controllability"
+  description: >-
+    One fixed polynomial control-affine system with a scalar bounded
+    measurable input in four real states is small-time locally controllable.
+    In every positive prescribed time, finitely switched bang-bang controls
+    reach a neighborhood of the origin. Adding an arbitrary positive multiple
+    of x^(2k) to the fourth drift component for k at least one prevents short-time
+    endpoints on x=0 from having negative fourth coordinate. The perturbation
+    shares the derivatives of both fields through each order N < 2k,
+    yet is not small-time locally controllable.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.OC", "math.DS"]
+  msc2020: ["93B05", "93C10", "03B35"]
+sources:
+  - title: "A four-dimensional scalar-input counterexample to finite-jet determination of small-time local controllability"
+    type: paper
+    authors: ["Haibo Lu"]
+    id: "10.5281/zenodo.25440404"
+    location: "https://doi.org/10.5281/zenodo.25440404"
+    relationship: formalizes
+    note: "Theorem 1.1. See CORRESPONDENCE.md for the exact frozen manuscript and all quantifiers."
+status:
+  scope: "Theorem 1.1; registry declaration ScalarSTLC.theorem_1_1."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0 and pinned Mathlib; clean compilation and independent kernel checks as recorded upstream."
+  notes: "Mainly AI-written; the human author has read and understood part of the work."
+alignment:
+  namespace: "ScalarSTLC"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "ScalarSTLC.theorem_1_1"
+      module: "Solution"
+      status: "proved"
