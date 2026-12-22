@@ -2,7 +2,7 @@ name: Palomar mechanical preflight
 
 on:
   push:
-    branches: [palomar-compat-20261222]
+    branches: [palomar-review-metadata-20261222]
   workflow_dispatch:
 
 permissions:

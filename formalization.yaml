@@ -46,3 +46,13 @@ review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex"]
   notes: "Separate compatibility review rebuilt the submitted Lean sources with read-only dependency files and checked the axioms of the main theorem. No human peer review or full human verification is asserted."
+related_formalizations:
+  - id: "https://github.com/h-lu/four-dimensional-single-input-stlc-counterexample/tree/387ce0ef99b2dd1f67a105c51deaa5082d7afc99/formalization"
+    relationship: adapts
+    note: "The earlier public scalar-input Lean development contains the same theorem and supplies the proof. This package adds independently compiled statement and solution entry points."
+  - id: "https://github.com/h-lu/four-dimensional-stlc-counterexample/tree/b1953aa04a6d408d08aa2c2c7b3a15ccf04a44b5/formalization"
+    relationship: adapts
+    note: "This earlier two-input development supplied methods for the peak estimate and the mixed-derivative crosswalk. Its two-input theorem is not assumed."
+  - id: "https://github.com/h-lu/four-dimensional-stlc-palomar/tree/694312c2aa9bd99a387e7d20326bd5344886e262"
+    relationship: adapts
+    note: "This pinned Palomar distribution of the two-input work is the source for the one-dimensional monomial jet calculation adapted in ScalarSTLC/Jet.lean. See SOURCES.md for the exact reused modules."
