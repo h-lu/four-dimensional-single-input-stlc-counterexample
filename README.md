@@ -6,6 +6,8 @@
 
 [Paper (PDF)](output/pdf/scalar-stlc.pdf) · [LaTeX source](scalar-stlc.tex) · [Reproduction ZIP](output/stlc4-scalar-finite-jet.zip) · [Reproduction instructions](REPRODUCE.md) · [Lean proof](formalization/ScalarSTLC.lean)
 
+**Palomar:** [PALOMAR-2026-12-23-000041 (v1) — Lean-verified registration of Theorem 1.1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000041&version=1).
+
 ## The problem and the result
 
 Can finitely many Taylor coefficients at an equilibrium determine whether a nonlinear system can reach every sufficiently nearby state in arbitrarily short time? **The answer is no, even for one scalar input in dimension four.**
